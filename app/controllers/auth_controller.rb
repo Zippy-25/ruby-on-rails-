@@ -37,6 +37,6 @@ class AuthController < ApplicationController
   private
 
   def user_params
-      params.expect(:firstname, :lastname, :email, :password)
+      params.permit(:firstname, :lastname, :email, :password)
   end
 end
