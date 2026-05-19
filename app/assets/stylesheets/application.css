@@ -1,10 +1,692 @@
-/*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 1rem;
+  color: black;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.col-md-3 {
+  width: 20%;
+  padding: 0 0.5rem;
+}
+
+.col-md-4 {
+  width: 33.333%;
+  padding: 0 0.5rem;
+}
+
+.col-md-5 {
+  width: 41.666%;
+  padding: 0 0.5rem;
+}
+
+.col-md-6 {
+  width: 50%;
+  padding: 0 0.5rem;
+}
+
+.col-md-7 {
+  width: 58.333%;
+  padding: 0 0.5rem;
+}
+
+.d-flex {
+  display: flex;
+}
+
+.d-inline {
+  display: inline;
+}
+
+.d-block {
+  display: block;
+}
+
+.justify-content-center {
+  justify-content: center;
+}
+
+.justify-content-between {
+  justify-content: space-between;
+}
+
+.align-items-center {
+  align-items: center;
+}
+
+.align-content-center {
+  align-content: center;
+}
+
+.flex-grow-1 {
+  flex-grow: 1;
+}
+
+.gap-2 {
+  gap: 0.5rem;
+}
+
+.gap-3 {
+  gap: 1rem;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.w-50 {
+  width: 50%;
+}
+
+.h-100 {
+  height: 100%;
+}
+
+.min-vh-100 {
+  min-height: 100vh;
+}
+
+.img-fluid {
+  max-width: 100%;
+  height: auto;
+}
+
+.sticky-top {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.mt-2 {
+  margin-top: 0.5rem;
+}
+
+.mt-3 {
+  margin-top: 1rem;
+}
+
+.mt-4 {
+  margin-top: 1.5rem;
+}
+
+.mt-5 {
+  margin-top: 3rem;
+}
+
+.mb-0 {
+  margin-bottom: 0;
+}
+
+.mb-1 {
+  margin-bottom: 0.25rem;
+}
+
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+
+.mb-3 {
+  margin-bottom: 1rem;
+}
+
+.mb-4 {
+  margin-bottom: 1.5rem;
+}
+
+.me-3 {
+  margin-right: 1rem;
+}
+
+.p-2 {
+  padding: 0.5rem;
+}
+
+.p-3 {
+  padding: 1rem;
+}
+
+.p-4 {
+  padding: 1.5rem;
+}
+
+.p-5 {
+  padding: 3rem;
+}
+
+.px-3 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.py-4 {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-end {
+  text-align: right;
+}
+
+.text-muted {
+  color: darkgrey;
+}
+
+.text-dark {
+  color: black;
+}
+
+.text-decoration-none {
+  text-decoration: none;
+}
+
+.fw-bold {
+  font-weight: 700;
+}
+
+.fs-5 {
+  font-size: 1.25rem;
+}
+
+.bg-light {
+  background-color: lightblue;
+}
+
+.bg-warning {
+  background-color: yellow;
+}
+
+.shadow {
+  box-shadow: 0 4px 12px rgba(184, 157, 157, 0.15);
+}
+
+.shadow-sm {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.rounded {
+  border-radius: 8px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.35em 0.65em;
+  font-size: 0.875rem;
+  font-weight: 700;
+  border-radius: 8px;
+  color: black;
+}
+.badge.bg-warning {
+  background-color: yellow;
+}
+
+.card {
+  background-color: white;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.card .card-body {
+  padding: 1rem;
+}
+.card .card-title {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.card .card-img-top {
+  width: 100%;
+  object-fit: contain;
+  height: 200px;
+}
+
+.form-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: black;
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  box-sizing: border-box;
+}
+.form-control:focus {
+  border-color: blue;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+.btn:hover {
+  opacity: 0.88;
+}
+.btn.btn-primary {
+  background-color: blue;
+  color: white;
+}
+.btn.btn-secondary {
+  background-color: rgb(99, 86, 86);
+  color: white;
+}
+.btn.btn-danger {
+  background-color: red;
+  color: white;
+}
+.btn.btn-success {
+  background-color: green;
+  color: white;
+}
+.btn.btn-outline-primary {
+  background: transparent;
+  border: 2px solid blue;
+  color: blue;
+}
+.btn.btn-outline-secondary {
+  background: transparent;
+  border: 2px solid rgb(99, 86, 86);
+  color: rgb(99, 86, 86);
+}
+.btn.btn-outline-danger {
+  background: transparent;
+  border: 2px solid red;
+  color: red;
+}
+.btn.btn-outline-light {
+  background: transparent;
+  border: 2px solid white;
+  color: white;
+}
+.btn.btn-sm {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.875rem;
+}
+
+.alert {
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+.alert.alert-success {
+  background-color: #d1e7dd;
+  color: #0a3622;
+}
+.alert.alert-danger {
+  background-color: #f8d7da;
+  color: #58151c;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  background-color: black;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.navbar .navbar-brand {
+  color: white;
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.navbar form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.navbar form .form-control {
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.875rem;
+  width: 220px;
+}
+.navbar .d-flex {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.navbar .d-flex span {
+  color: white;
+  font-size: 0.875rem;
+}
+
+.auth-page .col-md-5 {
+  background-color: white;
+  border-radius: 12px;
+}
+.auth-page .col-md-5 h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: black;
+  margin-bottom: 1.5rem;
+}
+.auth-page .col-md-5 .card {
+  border: none;
+  border-radius: 8px;
+  background-color: lightblue;
+}
+.auth-page .col-md-5 .card .form-label {
+  font-weight: 600;
+  color: darkgrey;
+}
+.auth-page .col-md-5 .card .form-control {
+  margin-bottom: 0.75rem;
+}
+.auth-page .col-md-5 .card .form-control:focus {
+  border-color: blue;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+.auth-page .col-md-5 .card p {
+  font-size: 0.875rem;
+  color: darkgrey;
+}
+.auth-page .col-md-5 .card p span a {
+  color: blue;
+  text-decoration: none;
+  font-weight: 600;
+}
+.auth-page .col-md-5 .card p span a:hover {
+  text-decoration: underline;
+}
+.auth-page .col-md-5 .card .btn-primary {
+  border-radius: 8px;
+  padding: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.products-page h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: black;
+}
+.products-page .col-md-3 a {
+  text-decoration: none;
+  color: black;
+}
+.products-page .col-md-3 .card {
+  border-radius: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.products-page .col-md-3 .card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(184, 157, 157, 0.15);
+}
+.products-page .col-md-3 .card img {
+  height: 200px;
+  object-fit: contain;
+  padding: 0.5rem;
+}
+.products-page .col-md-3 .card .card-body h5 {
+  font-weight: 700;
+}
+.products-page .col-md-3 .card .card-body p.text-muted {
+  font-size: 0.875rem;
+}
+.products-page .col-md-3 .card .card-body p.fw-bold {
+  color: blue;
+}
+
+.product-show .carousel {
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: lightblue;
+}
+.product-show .carousel img {
+  height: 350px;
+  object-fit: contain;
+  background-color: lightblue;
+}
+.product-show .carousel .carousel-control-prev,
+.product-show .carousel .carousel-control-next {
+  width: 40px;
+  height: 40px;
+  background-color: rgba(0, 0, 0, 0.4);
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.product-show .col-md-6 h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: black;
+}
+.product-show .col-md-6 h4 {
+  color: blue;
+}
+.product-show .col-md-6 p {
+  color: darkgrey;
+  font-size: 1rem;
+}
+.product-show .col-md-6 p span {
+  color: black;
+}
+.product-show .col-md-6 .d-flex form {
+  width: 50%;
+}
+.product-show .col-md-6 .d-flex form .btn {
+  width: 100%;
+}
+.product-show .reviews h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: black;
+}
+.product-show .reviews .card {
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+}
+.product-show .reviews .card p {
+  margin-bottom: 0.25rem;
+}
+.product-show .product-images .main-image {
+  width: 100%;
+  height: 350px;
+  object-fit: contain;
+  background-color: lightblue;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+}
+.product-show .product-images .thumb-image {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  background-color: lightblue;
+  border-radius: 8px;
+  margin-right: 0.5rem;
+  border: 2px solid #dee2e6;
+}
+
+.cart-page .empty-cart h4 {
+  font-size: 1.5rem;
+  color: darkgrey;
+}
+.cart-page .cart-item {
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+  margin-bottom: 1rem;
+}
+.cart-page .cart-item img {
+  height: 100px;
+  object-fit: contain;
+}
+.cart-page .cart-item h6 {
+  font-weight: 700;
+  color: black;
+}
+.cart-page .cart-item p {
+  font-size: 0.875rem;
+  color: darkgrey;
+  margin-bottom: 0.25rem;
+}
+.cart-page .cart-item .quantity-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.cart-page .cart-item .quantity-controls span {
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+.cart-page .order-summary {
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+  padding: 1.5rem;
+  position: sticky;
+  top: 20px;
+}
+.cart-page .order-summary h4 {
+  font-weight: 700;
+  color: black;
+  margin-bottom: 1.5rem;
+}
+.cart-page .order-summary .summary-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+.cart-page .order-summary .summary-item span {
+  color: darkgrey;
+}
+.cart-page .order-summary hr {
+  border-color: #dee2e6;
+}
+.cart-page .order-summary .total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.cart-page .order-summary .form-control {
+  margin-bottom: 0.5rem;
+}
+
+.orders-page h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: black;
+}
+.orders-page .empty-orders h4 {
+  font-size: 1.5rem;
+  color: darkgrey;
+}
+.orders-page .order-card {
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.orders-page .order-card h5 {
+  font-weight: 700;
+  color: black;
+}
+.orders-page .order-card p {
+  font-size: 0.875rem;
+  color: darkgrey;
+  margin-bottom: 0.25rem;
+}
+.orders-page .order-card .badge {
+  background-color: yellow;
+  color: black;
+  padding: 0.35em 0.65em;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.orders-page .order-card .text-end p {
+  font-weight: 700;
+  color: black;
+}
+
+.order-show .card {
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+}
+.order-show .card h3 {
+  font-weight: 700;
+  color: black;
+}
+.order-show .card p {
+  font-size: 0.875rem;
+  color: darkgrey;
+}
+.order-show .card .order-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+  gap: 1rem;
+}
+.order-show .card .order-item img {
+  height: 80px;
+  width: 80px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.order-show .card .order-item .flex-grow-1 h6 {
+  font-weight: 700;
+  color: black;
+  margin-bottom: 0;
+}
+.order-show .card .order-item .flex-grow-1 p {
+  color: darkgrey;
+  margin-bottom: 0;
+}
+.order-show .card .order-item .text-end p {
+  font-weight: 700;
+  color: black;
+  margin-bottom: 0;
+}
+.order-show .card .order-item .text-end small {
+  color: darkgrey;
+}
+.order-show .card hr {
+  border-color: #dee2e6;
+}
+.order-show .card .total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+/*# sourceMappingURL=application.css.map */

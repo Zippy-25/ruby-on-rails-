@@ -1,0 +1,55 @@
+@use '../variables' as *;
+
+.auth-page {
+  .col-md-5 {
+    background-color: $white;
+    border-radius: $border-radius * 1.5;
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: $dark;
+      margin-bottom: $spacer * 1.5;
+    }
+
+    .card {
+      border: none;
+      border-radius: $border-radius;
+      background-color: $light;
+
+      .form-label {
+        font-weight: 600;
+        color: $muted;
+      }
+
+      .form-control {
+        margin-bottom: $spacer * 0.75;
+
+        &:focus {
+          border-color: $primary;
+          box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+        }
+      }
+
+      p {
+        font-size: $font-size-sm;
+        color: $muted;
+
+        span a {
+          color: $primary;
+          text-decoration: none;
+          font-weight: 600;
+
+          &:hover { text-decoration: underline; }
+        }
+      }
+
+      .btn-primary {
+        border-radius: $border-radius;
+        padding: 0.6rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+      }
+    }
+  }
+}

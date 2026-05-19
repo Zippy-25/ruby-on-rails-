@@ -1,4 +1,4 @@
-<div class="container mt-5">
+<div class="container mt-5 cart-page">
   <% if @cart_items.blank? %>
     <div class="text-center min-vh-100 align-content-center">
       <h4 class="text-muted">Cart is Empty</h4>
@@ -8,7 +8,7 @@
     <div class="row">
       <div class="col-md-7">
         <% @cart_items.each do |item| %>
-          <div class="card mb-3 shadow-sm">
+          <div class="card mb-3 shadow-sm cart-item">
             <div class="row g-0 align-items-center p-2">
               <div class="col-md-3">
                 <% first_image = item.product.product_images.first %>
@@ -28,30 +28,32 @@
                   Subtotal: <strong>$<%= (item.product.price * item.quantity).round(2) %></strong>
                 </p>
               </div>
-              <div class="col-md-4">
-                <div class="d-flex align-items-center justify-content-center gap-2">
-                  <%= button_to cart_item_path(item.id),
-                      method: :patch,
-                      params: { type: "decrement" },
-                      form_class: "d-inline",
-                      class: "btn btn-outline-secondary btn-sm" do %>
-                    −
-                  <% end %>
-                  <span class="fw-bold fs-5"><%= item.quantity %></span>
-                  <%= button_to cart_item_path(item.id),
-                      method: :patch,
-                      params: { type: "increment" },
-                      form_class: "d-inline",
-                      class: "btn btn-outline-secondary btn-sm" do %>
-                    +
-                  <% end %>
-                  <%= button_to cart_item_path(item.id),
-                      method: :delete,
-                      form_class: "d-inline",
-                      class: "btn btn-outline-danger btn-sm" do %>
-                    🗑
-                  <% end %>
-                </div>
+                <div class="col-md-4">
+                  <div class="quantity-controls">
+                    <div class="d-flex align-items-center justify-content-center gap-2">
+                      <%= button_to cart_item_path(item.id),
+                          method: :patch,
+                          params: { type: "decrement" },
+                          form_class: "d-inline",
+                          class: "btn btn-outline-secondary btn-sm" do %>
+                        −
+                      <% end %>
+                      <span class="fw-bold fs-5"><%= item.quantity %></span>
+                      <%= button_to cart_item_path(item.id),
+                          method: :patch,
+                          params: { type: "increment" },
+                          form_class: "d-inline",
+                          class: "btn btn-outline-secondary btn-sm" do %>
+                        +
+                      <% end %>
+                      <%= button_to cart_item_path(item.id),
+                          method: :delete,
+                          form_class: "d-inline",
+                          class: "btn btn-outline-danger btn-sm" do %>
+                        🗑
+                      <% end %>
+                    </div>
+                  </div>
               </div>
             </div>
           </div>
@@ -64,7 +66,7 @@
         <% end %>
       </div>
       <div class="col-md-5">
-        <div class="card shadow-sm p-4 sticky-top" style="top: 20px;">
+        <div class="card shadow-sm order-summary" style="top: 20px;">
           <h4 class="mb-4">Order Summary</h4>
           <% @cart_items.each do |item| %>
             <div class="d-flex justify-content-between mb-2">

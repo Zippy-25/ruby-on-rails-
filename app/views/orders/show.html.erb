@@ -1,4 +1,4 @@
-<div class="container mt-4">
+<div class="container mt-4 order-show">
   <% if flash[:notice] %>
     <div class="alert alert-success text-center mb-4">
       <%= flash[:notice] %>
@@ -12,7 +12,7 @@
     </p>
     <hr>
     <% @order.order_items.each do |item| %>
-      <div class="d-flex align-items-center mb-3">
+      <div class="d-flex align-items-center mb-3 order-item">
         <% first_image = item.product.product_images.first %>
         <% if first_image %>
           <img src="<%= first_image.image_url %>"

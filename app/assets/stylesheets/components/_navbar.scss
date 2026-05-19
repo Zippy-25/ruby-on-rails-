@@ -1,0 +1,43 @@
+@use '../variables' as *;
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacer * 0.75 $spacer * 1.5;
+  background-color: $dark;
+  flex-wrap: wrap;
+  gap: $spacer;
+
+  .navbar-brand {
+    color: $white;
+    text-decoration: none;
+    font-size: $font-size-lg;
+    font-weight: 700;
+  }
+
+  form {
+    display: flex;
+    align-items: center;
+    gap: $spacer * 0.5;
+
+    .form-control {
+      padding: 0.4rem 0.8rem;
+      border-radius: $border-radius;
+      border: none;
+      font-size: $font-size-sm;
+      width: 220px;
+    }
+  }
+
+  .d-flex {
+    display: flex;
+    align-items: center;
+    gap: $spacer * 0.75;
+
+    span {
+      color: $white;
+      font-size: $font-size-sm;
+    }
+  }
+}

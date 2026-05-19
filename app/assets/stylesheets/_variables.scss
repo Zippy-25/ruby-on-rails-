@@ -1,0 +1,28 @@
+$primary: blue;
+$secondary: rgb(99, 86, 86);
+$danger: red;
+$success: green;
+$warning: yellow;
+$light: lightblue;
+$dark:  black;
+$muted: darkgrey;
+$white: white;
+
+$spacer:            1rem; //for margin spacing
+
+// Typography
+$font-family:       'Inter', Tahoma, Geneva, Verdana, sans-serif;
+$font-size-base:    1rem;
+$font-size-sm:      0.875rem;
+$font-size-lg:      1.25rem;
+
+// Border
+$border-radius:     8px;
+$border-color:      #dee2e6;
+
+// Shadow
+$shadow:            0 4px 12px rgba(184, 157, 157, 0.15);
+$shadow-sm:         0 2px 6px rgba(0, 0, 0, 0.08);
+
+// Breakpoints
+$breakpoint-md:     768px;
