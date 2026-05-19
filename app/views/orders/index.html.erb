@@ -1,0 +1,34 @@
+<div class="container mt-4">
+  <h2 class="mb-4">Your Orders</h2>
+
+  <% if @orders.empty? %>
+    <div class="text-center min-vh-100 align-content-center">
+      <h4 class="text-muted">No orders yet!</h4>
+      <%= link_to "Browse Products", products_index_path, class: "btn btn-primary mt-3" %>
+    </div>
+
+  <% else %>
+    <% @orders.each do |order| %>
+      <div class="card mb-3 shadow-sm p-3">
+        <div class="d-flex justify-content-between align-items-center">
+
+          <div>
+            <h5 class="mb-1">Order #<%= order.id %></h5>
+            <p class="text-muted mb-1">Address: <%= order.address %></p>
+            <p class="mb-0">
+              Status: <span class="badge bg-warning"><%= order.status %></span>
+            </p>
+          </div>
+
+          <div class="text-end">
+            <p class="fw-bold mb-2">
+              $<%= order.order_items.sum { |i| i.price * i.quantity }.round(2) %>
+            </p>
+            <%= link_to "View Order", order_path(id: order.id), class: "btn btn-outline-primary btn-sm" %>
+          </div>
+
+        </div>
+      </div>
+    <% end %>
+  <% end %>
+</div>

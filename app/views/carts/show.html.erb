@@ -1,0 +1,97 @@
+<div class="container mt-5">
+  <% if @cart_items.blank? %>
+    <div class="text-center min-vh-100 align-content-center">
+      <h4 class="text-muted">Cart is Empty</h4>
+      <%= link_to "Browse Products", products_index_path, class: "btn btn-primary mt-3" %>
+    </div>
+  <% else %>
+    <div class="row">
+      <div class="col-md-7">
+        <% @cart_items.each do |item| %>
+          <div class="card mb-3 shadow-sm">
+            <div class="row g-0 align-items-center p-2">
+              <div class="col-md-3">
+                <% first_image = item.product.product_images.first %>
+                <% if first_image %>
+                  <img src="<%= first_image.image_url %>"
+                       alt="<%= item.product.name %>"
+                       class="img-fluid rounded"
+                       style="height: 100px; object-fit: contain;">
+                <% else %>
+                  <p class="text-muted">No image</p>
+                <% end %>
+              </div>
+              <div class="col-md-5 px-3">
+                <h6 class="mb-1"><%= item.product.name %></h6>
+                <p class="text-muted mb-1">$<%= item.product.price %></p>
+                <p class="mb-0">
+                  Subtotal: <strong>$<%= (item.product.price * item.quantity).round(2) %></strong>
+                </p>
+              </div>
+              <div class="col-md-4">
+                <div class="d-flex align-items-center justify-content-center gap-2">
+                  <%= button_to cart_item_path(item.id),
+                      method: :patch,
+                      params: { type: "decrement" },
+                      form_class: "d-inline",
+                      class: "btn btn-outline-secondary btn-sm" do %>
+                    −
+                  <% end %>
+                  <span class="fw-bold fs-5"><%= item.quantity %></span>
+                  <%= button_to cart_item_path(item.id),
+                      method: :patch,
+                      params: { type: "increment" },
+                      form_class: "d-inline",
+                      class: "btn btn-outline-secondary btn-sm" do %>
+                    +
+                  <% end %>
+                  <%= button_to cart_item_path(item.id),
+                      method: :delete,
+                      form_class: "d-inline",
+                      class: "btn btn-outline-danger btn-sm" do %>
+                    🗑
+                  <% end %>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% end %>
+        <%= button_to cart_path,
+            method: :delete,
+            data: { turbo_confirm: "Clear entire cart?" },
+            class: "btn btn-danger mt-2" do %>
+          🗑 Clear Cart
+        <% end %>
+      </div>
+      <div class="col-md-5">
+        <div class="card shadow-sm p-4 sticky-top" style="top: 20px;">
+          <h4 class="mb-4">Order Summary</h4>
+          <% @cart_items.each do |item| %>
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-muted"><%= item.product.name %> × <%= item.quantity %></span>
+              <span>$<%= (item.product.price * item.quantity).round(2) %></span>
+            </div>
+          <% end %>
+          <hr>
+          <%# Total %>
+          <% total = @cart_items.sum { |item| item.product.price * item.quantity } %>
+          <div class="d-flex justify-content-between fw-bold fs-5 mb-4">
+            <span>Total</span>
+            <span>$<%= total.round(2) %></span>
+          </div>
+          <hr>
+          <%= link_to "← Continue Shopping", products_index_path,
+              class: "btn btn-outline-secondary w-100 mb-2" %>
+          <%= form_with url: orders_create_path, method: :post, data: { turbo: false } do |form| %>
+            <%= form.text_field :address,
+                placeholder: "Enter delivery address",
+                class: "form-control mb-2",
+                required: true %>
+            <%= form.submit "Proceed to Checkout →",
+                class: "btn btn-success w-100" %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

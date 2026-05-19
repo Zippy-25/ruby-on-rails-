@@ -1,0 +1,51 @@
+<div class="container py-4">
+    <div class="row">
+        <div class="col-md-6">
+            <div id="productCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <% @product.product_images.each_with_index do |image, index| %>
+                    <div class="carousel-item <%= 'active' if index == 0 %>">
+                        <img src="<%= image.image_url %>"
+                            class="d-block w-100 rounded"
+                            style="height: 350px; object-fit: contain; background-color: #f8f9fa;">
+                    </div>
+                    <% end %>
+                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" style="filter: invert(1);"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#productCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" style="filter: invert(1);"></span>
+                </button>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <h1 class="fw-bold"><%=@product.name%></h1>
+            <p class="text-muted">Category: <%=@product.category%></p>
+            <h4 class="fw-bold">Price: $<%=@product.price%></h4>
+            <p><span class="fw-bold">Description: </span><%=@product.description%></p>
+            <p><span class="fw-bold">Shipping: </span><%=@product.shipping_information%></p>
+            <p><span class="fw-bold">Warranty: </span><%=@product.warranty_information%></p>
+            <p><span class="fw-bold">⭐Rating: </span><%=@product.rating%></p>
+            <div class="d-flex gap-2 mt-3">
+                <%= button_to "Add to cart", cart_items_path, method: :post, params:{product_id: @product.id}, class: "btn btn-primary w-50" %>
+                <%= link_to "Back", products_index_path, class: "btn btn-secondary w-50" %>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-5">
+        <h3 class="mb-4 fw-bold">Customer Reviews</h3>
+        <% @product.reviews.each do |review|%>
+            <div class="col-md-4">
+                <div class="card shadow p-3 mb-3">
+                    <p class="fw-bold"><%=review.reviewer_name%></p>
+                    <span><%=review.rating%>
+                    <% review.rating.times do%>⭐<%end%>
+                    </span>
+                    <p>Comment: <%=review.comment%></p>
+                </div>
+            </div>
+        <%end%>
+    </div>
+</div>
